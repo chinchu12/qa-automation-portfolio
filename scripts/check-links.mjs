@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+const root=process.cwd();
+const read=f=>fs.readFileSync(path.join(root,f),'utf8');
+const portfolio=read('data/portfolio.ts');
+const home=read('app/page.tsx');
+const nav=read('components/navbar.tsx');
+const projects=read('app/projects/[slug]/page.tsx');
+const ids=['home','about','impact','projects','lab','experience','skills','approach','education','contact'];
+for(const id of ids) assert.match(home,new RegExp(`id="${id}"`),`missing #${id} anchor`);
+for(const id of ['home','about','impact','projects','experience','skills','contact']) assert.ok(nav.includes(`'${id}'`),`navbar missing ${id}`);
+for(const url of ['https://github.com/chinchu12/release-quality-agent','https://github.com/chinchu12/playwright-ai-quality-framework','https://github.com/chinchu12','https://www.linkedin.com/in/reshma-cr-8a0b28129/']) assert.ok(portfolio.includes(url),`missing expected link ${url}`);
+assert.ok(fs.existsSync(path.join(root,'public','Reshma_CR_Resume.pdf')),'Resume PDF is missing');
+assert.match(projects,/generateStaticParams/,'Project details are not generated');
+assert.match(home,/mailto:/,'Contact requires a working mailto link');
+console.log(`PASS local link/content checks: ${ids.length} sections, 4 public URLs, resume, project routes and mailto`);

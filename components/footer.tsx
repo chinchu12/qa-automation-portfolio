@@ -1,0 +1,4 @@
+import Link from 'next/link';
+import {ArrowUp, Github, Linkedin} from 'lucide-react';
+import {profile} from '@/data/portfolio';
+export default function Footer(){return <footer className="site-footer"><div className="wrap footer-inner"><div><Link className="brand footer-brand" href="/#home"><span className="brand-mark">R<span>.</span></span><span className="brand-name">RESHMA CR<small>ENGINEERING QUALITY</small></span></Link><p>Made with the same care I bring to quality systems.</p></div><div className="footer-end"><div className="footer-social"><a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Github size={18}/></a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin size={18}/></a><a href="/#home" aria-label="Back to top"><ArrowUp size={18}/></a></div><span>© {new Date().getFullYear()} Reshma CR · Berlin, Germany</span></div></div></footer>}
